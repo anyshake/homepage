@@ -10,7 +10,7 @@ AnyShake Observer is written in **Go** and **TypeScript**, supporting a wide ran
 
 It connects to **AnyShake Explorer** over serial or a TCP bridge and exports **SAC** and **MiniSEED**, with **SeedLink**, **Winston**, and authenticated **FDSN Web Services** for networked clients.
 
-This documentation follows **Observer 4.9.0**. See the [source changelog](https://github.com/anyshake/observer/blob/master/CHANGELOG.md) for release details. Screenshots may show earlier interface layouts.
+This documentation follows **Observer 4.12.0**. See the [source changelog](https://github.com/anyshake/observer/blob/master/CHANGELOG.md) for release details. Screenshots may show earlier interface layouts.
 
 ## Features
 
@@ -42,13 +42,13 @@ Here are some screenshots showcasing the key features of **AnyShake Observer**.
 
 ### Home Dashboard
 
-The Home Dashboard provides a concise overview of the station and device status, including current location, service module health, link connectivity, and real-time system statistics.
+Use the Home Dashboard to check reception errors, the time source, packets per second over the last ten minutes, service restarts, and host CPU and memory usage. With compatible [Explorer v3 firmware](../anyshake-explorer/Data%20Protocol/protocol-v3.md), GNSS diagnostics distinguish PPS lock, position fix and valid NMEA time, and report HDOP, satellite count and time since the last PPS pulse.
 
 ![Home Dashboard](img/software-overview/home.webp)
 
 ### Realtime Waveform
 
-The real-time waveform view displays seismic data and the current sample rate from your AnyShake Explorer device in a web-based interface. It supports zooming, panning, and customizable channel layouts. Layout configurations are persistent and can be locked to prevent accidental changes.
+The real-time waveform view displays seismic data and the current sample rate from your AnyShake Explorer device in a web-based interface. It supports zooming, panning, and customizable channel layouts. Choose a live window of 10–300 seconds in 10-second steps. In live and historical views you can inspect the FFT amplitude spectrum of the visible interval, resize panels and export the workspace as a PNG. Where station response metadata is available, Observer calculates per-second peak acceleration (PGA, gal), velocity (PGV, cm/s) and displacement (PGD, cm). These measurements are archived alongside the raw samples; older recordings remain readable but are not backfilled.
 
 ![Realtime Waveform](img/software-overview/realtime.webp)
 

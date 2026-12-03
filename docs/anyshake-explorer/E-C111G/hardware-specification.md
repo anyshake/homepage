@@ -48,9 +48,9 @@ Do not connect broadband seismometers or sensors with other transfer functions.
 | Interface       | Specification                                  |
 | --------------- | ---------------------------------------------- |
 | Packet Interval | 100 ms per packet, EEW compatible              |
-| RS-232          | 2 × DB9 ports (±12 V, up to 409600 bps)        |
+| RS-232          | 2 × DB9 ports (±12 V, up to 460800 bps)        |
 | RS-485          | 1 × 2-pin terminal block (half-duplex, 3.3 V)  |
-| TTL Serial      | 3-pin header (3.3 V logic, up to 409600 bps)   |
+| TTL Serial      | 3-pin header (3.3 V logic, up to 460800 bps)   |
 | SWD Debug Port  | 3-pin 2.54 mm header (compatible with ST-Link) |
 | GNSS Antenna    | SMA connector, 3.3 V bias for active antennas  |
 
@@ -62,19 +62,19 @@ Use only **active GNSS antennas** with L1/L5 support. Passive antennas are not s
 
 **AnyShake Observer** is the official open-source companion software for the AnyShake Explorer. It provides real-time data visualization, historical waveform access, earthquake detection, and network integration.
 
-| Item                   | Specification                                 |
-| ---------------------- | --------------------------------------------- |
-| Platforms              | Windows, Linux, macOS, BSD                    |
-| Deployment             | Single-binary executable or Docker container  |
-| UI                     | Web-based interface, responsive layout        |
-| Languages              | Go (backend), TypeScript (frontend)           |
-| Real-Time Monitoring   | Live waveform viewer, multi-channel           |
-| Historical Data Query  | Time-based or event-based search              |
-| Earthquake Detection   | QuakeSense (STA/LTA, Z-Detect algorithms)     |
-| Export Formats         | MiniSEED, SAC, TXT, WAV                       |
-| Protocols              | SeedLink, TCP (raw stream), HTTP              |
-| Database Compatibility | SQLite, PostgreSQL, MySQL/MariaDB, SQL Server |
-| Multi-User Support     | Yes                                           |
-| SeisComP Integration   | Yes                                           |
-| Offline Operation      | Fully supported                               |
-| Daily Helicorders      | Auto-generated with sharing support           |
+| Item                   | Specification                                                                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Platforms              | Windows, Linux, macOS, BSD                                                                                                |
+| Deployment             | Single-binary executable or Docker container                                                                              |
+| UI                     | Web-based interface, responsive layout                                                                                    |
+| Languages              | Go (backend), TypeScript (frontend)                                                                                       |
+| Real-Time Monitoring   | Live waveform viewer, multi-channel                                                                                       |
+| Historical Data Query  | Time-based or event-based search                                                                                          |
+| Earthquake Detection   | QuakeSense (STA/LTA, Z-Detect algorithms)                                                                                 |
+| Export Formats         | MiniSEED, SAC, TXT, WAV                                                                                                   |
+| Protocols              | SeedLink, TCP (raw stream), HTTP                                                                                          |
+| Database Compatibility | SQLite, PostgreSQL, MySQL/MariaDB, SQL Server                                                                             |
+| Multi-User Support     | Yes                                                                                                                       |
+| SeisComP Integration   | Yes                                                                                                                       |
+| Offline Operation      | Local acquisition; see [network dependencies](../../anyshake-observer/service-modules/service-overview.md#network-access) |
+| Daily Helicorders      | Auto-generated with sharing support                                                                                       |

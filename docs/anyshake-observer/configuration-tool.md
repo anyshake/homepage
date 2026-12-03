@@ -4,7 +4,7 @@ title: Configuration Tool
 slug: configuration-tool
 ---
 
-Observer reads its base configuration from JSON. **[AnyShake Prisma](https://anyshake.github.io/prisma)** provides a visual editor, live JSON preview, and download button. This reference describes fields read by Observer **4.9.0**; check generated output against it when using another Prisma version.
+Observer reads its base configuration from JSON. **[AnyShake Prisma](https://anyshake.github.io/prisma)** provides a visual editor, live JSON preview, and download button. This reference describes fields read by Observer **4.12.0**; check generated output against it when using another Prisma version.
 
 ![AnyShake Prisma](img/configuration-tool/anyshake-prisma-ui.webp)
 
@@ -65,22 +65,22 @@ These are example values, not defaults applied to omitted fields. Provide all se
 
 ## Location
 
-| Field | Meaning |
-| --- | --- |
-| `location.latitude` | Fallback latitude in degrees, -90 to 90. |
+| Field                | Meaning                                     |
+| -------------------- | ------------------------------------------- |
+| `location.latitude`  | Fallback latitude in degrees, -90 to 90.    |
 | `location.longitude` | Fallback longitude in degrees, -180 to 180. |
-| `location.elevation` | Fallback elevation in metres. |
+| `location.elevation` | Fallback elevation in metres.               |
 
 GNSS position replaces fallback coordinates when available. Coordinates affect metadata and estimated seismic arrival times. General dashboard views round coordinates for non-administrators; exported metadata and integrations may include the actual location, so review them before sharing.
 
 ## Hardware
 
-| Field | Meaning |
-| --- | --- |
-| `hardware.endpoint` | Required transport URL: `serial://` or `tcp://`. |
+| Field               | Meaning                                                                  |
+| ------------------- | ------------------------------------------------------------------------ |
+| `hardware.endpoint` | Required transport URL: `serial://` or `tcp://`.                         |
 | `hardware.protocol` | `v1`, `v2`, or `v3`; `legacy` aliases `v1`. Match the firmware protocol. |
-| `hardware.model` | Built-in metadata model or path to a custom metadata directory. |
-| `hardware.timeout` | Read timeout in seconds; zero uses the transport's five-second default. |
+| `hardware.model`    | Built-in metadata model or path to a custom metadata directory.          |
+| `hardware.timeout`  | Read timeout in seconds; zero uses the transport's five-second default.  |
 
 Typical endpoints:
 
@@ -99,34 +99,34 @@ Built-in metadata currently includes **E-D001, E-C111G, E-C121G, and E-C131G**. 
 
 ## NTP Client
 
-| Field | Meaning |
-| --- | --- |
-| `ntpclient.pool` | Array of NTP URLs, such as `ntp://ntp.nict.jp:123`. |
-| `ntpclient.timeout` | Request timeout in seconds. |
-| `ntpclient.retry` | Bounds additional batches using other endpoints after failures or disagreement. |
+| Field               | Meaning                                                                         |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `ntpclient.pool`    | Array of NTP URLs, such as `ntp://ntp.nict.jp:123`.                             |
+| `ntpclient.timeout` | Request timeout in seconds.                                                     |
+| `ntpclient.retry`   | Bounds additional batches using other endpoints after failures or disagreement. |
 
 `ntpclient.endpoint` is deprecated since 4.2.0. Observer migrates it in memory only if `pool` is empty; update the file to use an array.
 
-Observer maintains an internal time source without setting the host clock. GNSS-derived timestamps take priority when available. NTP synchronization validates replies, compares agreeing sources, and periodically refreshes source selection. Configure several independent reachable servers; three or more help reject an incorrect clock. Five healthy sources meet the routine preferred-source target. Proximity, network asymmetry, and server quality affect accuracy; ping latency alone is insufficient.
+Observer maintains an internal time source without setting the host clock. GNSS mode uses device timestamps. In NTP mode Observer keeps samples on a continuous timeline, adjusting gradually toward the synchronized clock rather than assigning host reception jitter to individual samples. With v3 firmware it also accounts for valid packet-delay metadata. NTP synchronization validates replies, compares agreeing sources, and periodically refreshes source selection. Configure several independent reachable servers; three or more help reject an incorrect clock. Five healthy sources meet the routine preferred-source target. Proximity, network asymmetry, and server quality affect accuracy; ping latency alone is insufficient.
 
 NTP needs outbound UDP, usually port 123. An initial required synchronization failure can prevent startup. One usable source is accepted for availability but cannot be cross-checked. Failed later measurements leave the existing clock correction in place. See the source [NTP client reference](https://github.com/anyshake/observer/blob/master/pkg/ntpclient/README.md) for polling and retries.
 
 ## Database
 
-| Field | Meaning |
-| --- | --- |
-| `database.endpoint` | Engine URL; include host and port for remote engines. |
-| `database.username` / `password` | Remote database credentials. |
-| `database.database` | SQLite file path or remote database name. Required. |
-| `database.prefix` | Table prefix; release example: `as_`. Keep stable after initialization. |
-| `database.timeout` | Connection timeout in seconds. |
+| Field                            | Meaning                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| `database.endpoint`              | Engine URL; include host and port for remote engines.                   |
+| `database.username` / `password` | Remote database credentials.                                            |
+| `database.database`              | SQLite file path or remote database name. Required.                     |
+| `database.prefix`                | Table prefix; release example: `as_`. Keep stable after initialization. |
+| `database.timeout`               | Connection timeout in seconds.                                          |
 
-| Engine | Endpoint example | `database.database` example |
-| --- | --- | --- |
-| SQLite | `sqlite://` or `sqlite3://` | `/var/lib/observer/observer.db` |
-| MySQL / MariaDB | `mysql://127.0.0.1:3306` or `mariadb://127.0.0.1:3306` | `observer` |
-| PostgreSQL | `postgres://127.0.0.1:5432` or `postgresql://127.0.0.1:5432` | `observer` |
-| SQL Server | `sqlserver://127.0.0.1:1433` or `mssql://127.0.0.1:1433` | `observer` |
+| Engine          | Endpoint example                                             | `database.database` example     |
+| --------------- | ------------------------------------------------------------ | ------------------------------- |
+| SQLite          | `sqlite://` or `sqlite3://`                                  | `/var/lib/observer/observer.db` |
+| MySQL / MariaDB | `mysql://127.0.0.1:3306` or `mariadb://127.0.0.1:3306`       | `observer`                      |
+| PostgreSQL      | `postgres://127.0.0.1:5432` or `postgresql://127.0.0.1:5432` | `observer`                      |
+| SQL Server      | `sqlserver://127.0.0.1:1433` or `mssql://127.0.0.1:1433`     | `observer`                      |
 
 Driver availability varies by build target. An unsupported engine error lists available engines. SQLite needs a writable file and parent directory for journal/WAL files. Remote databases must already exist, with permissions to create and migrate tables. Use a dedicated database account.
 
@@ -134,23 +134,23 @@ The release example's `/tmp/observer.db` is temporary; change it before deployme
 
 ## Web Server
 
-| Field | Meaning |
-| --- | --- |
-| `server.listen` | Required `host:port`, e.g. `127.0.0.1:8073`, `0.0.0.0:8073`, or `[::]:8073`. |
-| `server.debug` | Enables GraphQL Playground at `/api/graphql` and pprof on `localhost:6060`. Keep disabled for normal operation. |
-| `server.cors` | Allows cross-origin API requests when true. Authentication remains required. |
+| Field           | Meaning                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------- |
+| `server.listen` | Required `host:port`, e.g. `127.0.0.1:8073`, `0.0.0.0:8073`, or `[::]:8073`.                                    |
+| `server.debug`  | Enables GraphQL Playground at `/api/graphql` and pprof on `localhost:6060`. Keep disabled for normal operation. |
+| `server.cors`   | Allows cross-origin API requests when true. Authentication remains required.                                    |
 
 The executable serves HTTP. Use an HTTPS reverse proxy for public access or [Tailscale](service-modules/tailscale.md) for private remote access. A proxy must forward WebSocket upgrades for live waveforms and permit streaming notification responses. Bind to loopback if only a local proxy or embedded Tailscale needs access.
 
 ## Logger
 
-| Field | Meaning |
-| --- | --- |
-| `logger.level` | `info`, `warn`, or `error`. Required. |
-| `logger.rotation` | Maximum old files retained; zero removes the count limit. |
-| `logger.lifecycle` | Maximum age of old files in **days**; zero removes the age limit. |
-| `logger.size` | Maximum file size in **megabytes**; zero uses the logging library's 100 MB default. |
-| `logger.path` | Output **file** path; empty disables file logging. Console output remains. |
+| Field              | Meaning                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `logger.level`     | `info`, `warn`, or `error`. Required.                                               |
+| `logger.rotation`  | Maximum old files retained; zero removes the count limit.                           |
+| `logger.lifecycle` | Maximum age of old files in **days**; zero removes the age limit.                   |
+| `logger.size`      | Maximum file size in **megabytes**; zero uses the logging library's 100 MB default. |
+| `logger.path`      | Output **file** path; empty disables file logging. Console output remains.          |
 
 Old logs are compressed. Count and age limits are independent; zero does not disable size-based rotation. For systemd/Docker, use `"path": ""` and read journal/container logs. For file logging in this version, create the parent directory and an empty writable regular log file first: current startup code attempts to create a directory at a nonexistent configured log path.
 

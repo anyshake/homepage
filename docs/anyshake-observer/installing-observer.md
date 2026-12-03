@@ -4,17 +4,17 @@ title: Installing Observer
 slug: installing-observer
 ---
 
-Observer is distributed as a single executable with its web interface embedded. These instructions follow the **4.9.0** source and release workflow.
+Observer is distributed as a single executable with its web interface embedded. These instructions follow the **4.12.0** source and release workflow.
 
 ## Supported Platforms
 
-| Platform | Release targets |
-| --- | --- |
-| Linux | 386, amd64, ARM v5/v6/v7, arm64, loong64, MIPS variants, ppc64le, riscv64, s390x |
-| Windows | 386, amd64, arm64; separate Windows 7 builds for 386 and amd64 |
-| macOS | amd64, arm64 |
-| FreeBSD / OpenBSD | 386, amd64, ARM v5/v6/v7, arm64 |
-| Android | arm64 |
+| Platform          | Release targets                                                                  |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Linux             | 386, amd64, ARM v5/v6/v7, arm64, loong64, MIPS variants, ppc64le, riscv64, s390x |
+| Windows           | 386, amd64, arm64; separate Windows 7 builds for 386 and amd64                   |
+| macOS             | amd64, arm64                                                                     |
+| FreeBSD / OpenBSD | 386, amd64, ARM v5/v6/v7, arm64                                                  |
+| Android           | arm64                                                                            |
 
 The Docker workflow publishes Linux images for 386, amd64, ARM v6/v7, arm64, ppc64le, riscv64, and s390x. Optional services and database drivers can vary by target. We recommend at least 1 GB RAM and a dual-core CPU; helicorder plotting and long waveform queries need additional memory.
 
@@ -46,23 +46,23 @@ sudo systemctl enable --now observer.service
 
 Without `--config`, a new installation writes a starter configuration and leaves the service stopped. Set hardware endpoint, protocol, model, and coordinates before starting. This starter uses SQLite at `/var/lib/observer/observer.db`, logs to the journal, and listens on `127.0.0.1:8073`. Set `server.listen` to `0.0.0.0:8073` if LAN access is required.
 
-| Option | Purpose |
-| --- | --- |
-| `--version v4.9.0` | Install a specific release; default: latest stable GitHub release. |
-| `--arch linux_arm32_v7a` | Override detection with an exact Linux release target. Useful for MIPS or mixed kernel/userspace architectures. |
+| Option                   | Purpose                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `--version v4.12.0`      | Install a specific release; default: latest stable GitHub release.                                                        |
+| `--arch linux_arm32_v7a` | Override detection with an exact Linux release target. Useful for MIPS or mixed kernel/userspace architectures.           |
 | `--config ./config.json` | Import configuration on first installation. Existing configuration is preserved; edit it directly for subsequent changes. |
-| `--no-start` | Leave the service stopped after installation. |
-| `--dry-run` | Print the plan without downloads or system changes. |
-| `--help` | Show usage. |
+| `--no-start`             | Leave the service stopped after installation.                                                                             |
+| `--dry-run`              | Print the plan without downloads or system changes.                                                                       |
+| `--help`                 | Show usage.                                                                                                               |
 
 The installer verifies the extracted executable's SHA-256 against the release `.dgst` before replacement. Existing installations retain configuration, database, and service output. A running managed service is stopped after verification, then restarted unless `--no-start` is set. The previous executable remains as a timestamped backup. If restarting fails during installation, the installer attempts to restore that executable. This does not reverse database migrations or guarantee continued process health; inspect the journal.
 
-| Installed item | Path |
-| --- | --- |
-| Executable | `/usr/local/observer/bin/observer` |
-| Configuration | `/usr/local/etc/observer/config.json` |
-| Working directory and default data | `/var/lib/observer` |
-| systemd unit | `/etc/systemd/system/observer.service` |
+| Installed item                     | Path                                   |
+| ---------------------------------- | -------------------------------------- |
+| Executable                         | `/usr/local/observer/bin/observer`     |
+| Configuration                      | `/usr/local/etc/observer/config.json`  |
+| Working directory and default data | `/var/lib/observer`                    |
+| systemd unit                       | `/etc/systemd/system/observer.service` |
 
 The service account can write to the executable directory to support built-in upgrades. The installer refuses to overwrite an unmanaged unit or executable installation. For existing manual installations, follow [Manual Upgrade and Recovery](upgrade-and-backup.md#manual-upgrade-and-recovery).
 
@@ -129,7 +129,7 @@ Upgrade by pulling the desired image tag and recreating the container with the s
 
 ## Build from Source
 
-For source code and project information, start with the [Observer README on GitHub](https://github.com/anyshake/observer#readme). The steps below follow the 4.9.0 build workflow; check the repository for the requirements of the version you are building.
+For source code and project information, start with the [Observer README on GitHub](https://github.com/anyshake/observer#readme). The steps below follow the 4.12.0 build workflow; check the repository for the requirements of the version you are building.
 
 Use the Go version specified in `go.mod` (currently **1.27.1**), Node.js **24** as used by CI, npm, Git, and Make:
 

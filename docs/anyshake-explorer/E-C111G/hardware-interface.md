@@ -76,7 +76,7 @@ The RS-232 interface uses **industry-standard DB9 connectors**, with both **male
 
 - **Connector Type**: DB9 (1× male, 1× female)
 - **Voltage Level**: ±12V (compliant with RS-232 standard)
-- **Maximum Baud Rate**: **409600 bps**
+- **Maximum Baud Rate**: **460800 bps**
 - **Duplex Mode**: Full-duplex
 - **Recommended Cable Length**: Up to 10 m (depending on environment)
 - **Use Case**: Ideal for **direct serial connections** to desktop computers, industrial PCs, or SBCs such as **Raspberry Pi** (via USB–RS232 adapters), offering mature driver support and excellent compatibility
@@ -115,7 +115,7 @@ A **2.54mm 3-pin TTL-level UART header** is provided for embedded system integra
 
 - **Connector Type**: 3-pin header (TX, RX, GND)
 - **Voltage Level**: 3.3V logic (non-inverted)
-- **Maximum Baud Rate**: **409600 bps**
+- **Maximum Baud Rate**: **460800 bps**
 - **Duplex Mode**: Full-duplex
 - **Use Case**: Recommended for **embedded system development**, including:
     - Integration with **SBC GPIOs**
@@ -131,9 +131,9 @@ Connecting this port to 5V logic (e.g., older Arduino boards) **may permanently 
 
 | Interface  | Connector Type    | Logic Level | Max Baud Rate | Duplex | Typical Use Case                       |
 | ---------- | ----------------- | ----------- | ------------- | ------ | -------------------------------------- |
-| RS-232     | DB9 (male/female) | ±12V        | 409600 bps    | Full   | General PC/server/SBC connection       |
+| RS-232     | DB9 (male/female) | ±12V        | 460800 bps    | Full   | General PC/server/SBC connection       |
 | RS-485     | 2-pin terminal    | 3.3V diff.  | 115200 bps    | Half   | Long-distance communication            |
-| TTL Serial | 3-pin header      | 3.3V        | 409600 bps    | Full   | SBC/microcontroller GPIO communication |
+| TTL Serial | 3-pin header      | 3.3V        | 460800 bps    | Full   | SBC/microcontroller GPIO communication |
 
 ## Debugging and Boot Configuration
 
@@ -177,12 +177,12 @@ If you are using J-Link or other SWD-compatible tools, please refer to the vendo
 
 The E-C111G provides **4 boot modes** selectable via a dual **BOOT0/BOOT1 jumper** configuration. These modes allow users to switch between normal operation, inclinometer mode, and firmware update modes.
 
-| BOOT0 | BOOT1 | Boot Mode                | Description                                                                     |
-| ----- | ----- | ------------------------ | ------------------------------------------------------------------------------- |
-| 0     | 0     | Main Flash (Acquisition) | Default mode; runs the primary firmware for seismic data acquisition.           |
-| 0     | 1     | Main Flash (Leveling)    | Starts the firmware in inclinometer mode to assist with installation alignment. |
-| 1     | 0     | System Memory            | Enters STM32 built-in bootloader.                                               |
-| 1     | 1     | Embedded SRAM            | Used for development and debugging temporary firmware loads.                    |
+| BOOT0 | BOOT1 | Boot Mode                   | Description                                                                                                          |
+| ----- | ----- | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 0     | 0     | Main Flash (Acquisition)    | Default mode; runs the primary firmware for seismic data acquisition.                                                |
+| 0     | 1     | Main Flash (OPTIONS select) | OPTIONS bits 1–3: `000` leveling, `001` GNSS debug, `010` [ADC calibration](advanced-operations/adc-calibration.md). |
+| 1     | 0     | System Memory               | Enters STM32 built-in bootloader.                                                                                    |
+| 1     | 1     | Embedded SRAM               | Used for development and debugging temporary firmware loads.                                                         |
 
 ![Boot Mode Select](img/hardware-interface/boot-mode-select.webp)
 
@@ -222,7 +222,7 @@ The **baud rate** defines the transmission speed of serial data. It is configure
 |   0   |   0   | 57600     | Default; best stability        |
 |   0   |   1   | 115200    | Common for USB–Serial adapters |
 |   1   |   0   | 230400    | Faster transfer                |
-|   1   |   1   | 409600    | Maximum supported rate         |
+|   1   |   1   | 460800    | Maximum supported rate         |
 
 :::tip
 Lower baud rates offer more robust communication, especially over long cables or electrically noisy environments. Adjust this according to your host system’s capability.
@@ -230,7 +230,7 @@ Lower baud rates offer more robust communication, especially over long cables or
 
 ### Extended Mode Options
 
-Additional features can be enabled via **individual bits of the SW4 DIP switch**. These allow for specialized data acquisition modes.
+Additional features can be enabled via **individual bits of the OPTIONS DIP switch**. These allow for specialized data acquisition modes.
 
 #### Accelerometer-Only Mode
 
@@ -248,7 +248,7 @@ This bit is **ignored** when **6-channel mode** is enabled.
 - **Startup Condition**:
 
     - Satellite count > 0
-    - HDOP (Horizontal Dilution of Precision) ≤ 2.0
+    - Ten consistent valid time readings and a valid position with HDOP (Horizontal Dilution of Precision) ≤ 5.0
 
 - **Behavior**:
 
@@ -303,7 +303,7 @@ For optimal satellite visibility and time synchronization performance:
 - Ensure the antenna is **firmly connected** to the SMA port before powering the device.
 
 :::info
-In GNSS-enabled mode, the device will not begin acquisition until it achieves a valid GNSS fix (minimum 1 satellite, HDOP ≤ 1.0).
+In GNSS-enabled mode, the device will not begin acquisition until it achieves a valid GNSS fix and meets the [startup timing conditions](#gnss-synchronization).
 :::
 
 ## Geophone Inputs

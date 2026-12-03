@@ -6,12 +6,12 @@ slug: archiver
 
 Archiver stores incoming waveform packets in the configured database. It supplies History queries, history exports, helicorder plotting, and database-backed protocol requests.
 
-| Setting | Key | Default | Meaning |
-| --- | --- | --- | --- |
-| Enable Archiver | `enabled` | `true` | Record new waveform data. |
-| Data Rotation | `rotation` | `0` | Days of database waveform history to retain; zero keeps records indefinitely. |
+| Setting         | Key        | Default | Meaning                                                                       |
+| --------------- | ---------- | ------- | ----------------------------------------------------------------------------- |
+| Enable Archiver | `enabled`  | `true`  | Record new waveform data.                                                     |
+| Data Rotation   | `rotation` | `0`     | Days of database waveform history to retain; zero keeps records indefinitely. |
 
-Records are inserted in batches of ten one-second packets, so the newest seconds may not appear immediately in database queries. Cleanup is scheduled periodically while data arrives, rather than exactly at midnight. Select retention based on available storage and the period needed for analysis.
+A separate writer batches records so a slow database does not block live reception. The newest seconds may not appear immediately in History. Temporary database timeouts and locks are retried, but the in-memory backlog holds at most 1,800 records. A longer outage can cause permanent gaps: check the archive write logs for the affected time range and backlog size. Cleanup is scheduled periodically while data arrives, rather than exactly at midnight. Select retention based on available storage and the period needed for analysis.
 
 Disabling Archiver stops new database recording; it does not remove existing history or disable live waveforms. Historical requests can still read retained records. Daily [MiniSEED](miniseed.md) files are independent and use their own retention setting. Database cleanup does not necessarily shrink the physical database file immediately.
 

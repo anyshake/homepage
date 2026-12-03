@@ -20,7 +20,7 @@ observer -version
 observer -config /usr/local/etc/observer/config.json
 ```
 
-Version output includes the version, commit, build time, build channel, and target information. This documentation follows **4.9.0**.
+Version output includes the version, commit, build time, build channel, and target information. This documentation follows **4.12.0**.
 
 On Windows, open PowerShell in the application directory:
 

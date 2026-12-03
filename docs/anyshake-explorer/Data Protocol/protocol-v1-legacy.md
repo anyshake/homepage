@@ -4,7 +4,7 @@ title: Protocol v1 (Legacy)
 slug: protocol-v1-legacy
 ---
 
-This document describes the communication protocol used for device configuration and data transmission.
+This page describes legacy v1 devices. For current E-C111G and E-C121G firmware, see [Protocol v3](protocol-v3.md).
 
 ## Packet Structure
 

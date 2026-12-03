@@ -50,21 +50,21 @@ For example, to set:
 
 Set the DIP switches as follows:
 
-- **SW3: Sample Rate**
+- **Sample Rate**
 
     | Bit | State |
     | --- | ----- |
     | 1   | ON    |
     | 2   | OFF   |
 
-- **SW5: Baud Rate**
+- **Baud Rate**
 
     | Bit | State |
     | --- | ----- |
     | 1   | OFF   |
     | 2   | ON    |
 
-- **SW6: Operating Mode**
+- **Operating Mode**
 
     | Bit | Description        | State |
     | --- | ------------------ | ----- |
@@ -173,14 +173,11 @@ Now that leveling is complete, configure the device to start collecting seismic 
 
 1. Set the **BOOT mode jumper** to **data acquisition mode**:
     - `BOOT0 = 0`, `BOOT1 = 0`
-2. Press the **power button** again to restart the device.
+2. Restore the OPTIONS bits for acquisition (for the example above: OFF, ON, ON), then press the **power button** to restart.
 
 If **GNSS mode** is enabled:
 
-- The device will wait until a valid GNSS fix is acquired.
-- Acquisition starts only when:
-    - Number of visible satellites > 0
-    - Horizontal Dilution of Precision (**HDOP**) ≤ 1.0
+The firmware waits for ten consistent time readings with at least one satellite, a valid position and **HDOP ≤ 5.0** before starting acquisition. A satellite count alone does not indicate that the clock is synchronized.
 
 ![GNSS Initialization](img/user-setup-guide/gnss-initialization.webp)
 

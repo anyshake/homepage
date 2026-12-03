@@ -10,7 +10,7 @@ Administrators can use **Settings → Backup** to export station and service set
 
 ## Built-in Upgrade
 
-In **Settings → About Software**, administrators can check for and apply an eligible official release. Manual upgrades work even when the automatic updater is stopped and restart the application after successful installation. Progress notifications are visible to administrators. Other users can view software and third-party license information.
+In **Settings → About Software**, administrators can check for and apply an eligible official release. Manual upgrades work even when the automatic updater is stopped and restart the application after successful installation. Administrators can monitor progress and cancel an upgrade while it is in progress. Other users can view software and third-party license information.
 
 The updater is available only in official, non-prerelease builds with the `github-actions-ci` channel. The process needs write access to the executable directory and network access to update endpoints. Self-built and Dockerfile builds require an external upgrade. See [Updater Service](service-modules/updater.md).
 
@@ -19,7 +19,7 @@ The updater is available only in official, non-prerelease builds with the `githu
 Re-run the Linux installer for the latest stable release or a pinned version:
 
 ```bash
-sudo sh get-observer.sh --version v4.9.0
+sudo sh get-observer.sh --version v4.12.0
 ```
 
 It preserves configuration and data and restarts a previously running managed service. A stopped service stays stopped. Use `--no-start` to leave the service stopped after replacement. The installer does not manage a different, manually created unit.
