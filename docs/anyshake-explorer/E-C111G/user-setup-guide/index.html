@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">User Setup Guide | AnyShake Project</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://anyshake.org/img/social-card.png"><meta data-rh="true" name="twitter:image" content="https://anyshake.org/img/social-card.png"><meta data-rh="true" property="og:url" content="https://anyshake.org/docs/anyshake-explorer/E-C111G/user-setup-guide"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="User Setup Guide | AnyShake Project"><meta data-rh="true" name="description" content="Thank you again for choosing our products. This guide will help you set up the AnyShake Explorer in a few simple steps—typically in less than one hour."><meta data-rh="true" property="og:description" content="Thank you again for choosing our products. This guide will help you set up the AnyShake Explorer in a few simple steps—typically in less than one hour."><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://anyshake.org/docs/anyshake-explorer/E-C111G/user-setup-guide"><link data-rh="true" rel="alternate" href="https://anyshake.org/docs/anyshake-explorer/E-C111G/user-setup-guide" hreflang="en"><link data-rh="true" rel="alternate" href="https://anyshake.org/docs/anyshake-explorer/E-C111G/user-setup-guide" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"User Setup Guide","item":"https://anyshake.org/docs/anyshake-explorer/E-C111G/user-setup-guide"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="AnyShake Project RSS Feed">
-<link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="AnyShake Project Atom Feed"><link rel="stylesheet" href="/assets/css/styles.34de7448.css">
-<script src="/assets/js/runtime~main.02b37243.js" defer="defer"></script>
-<script src="/assets/js/main.025e0d83.js" defer="defer"></script>
+<link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="AnyShake Project Atom Feed"><link rel="stylesheet" href="/assets/css/styles.adc9505e.css">
+<script src="/assets/js/runtime~main.57588771.js" defer="defer"></script>
+<script src="/assets/js/main.79f79116.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -61,15 +61,15 @@
 <p>Set the DIP switches as follows:</p>
 <ul>
 <li class="">
-<p><strong>SW3: Sample Rate</strong></p>
+<p><strong>Sample Rate</strong></p>
 <table><thead><tr><th>Bit</th><th>State</th></tr></thead><tbody><tr><td>1</td><td>ON</td></tr><tr><td>2</td><td>OFF</td></tr></tbody></table>
 </li>
 <li class="">
-<p><strong>SW5: Baud Rate</strong></p>
+<p><strong>Baud Rate</strong></p>
 <table><thead><tr><th>Bit</th><th>State</th></tr></thead><tbody><tr><td>1</td><td>OFF</td></tr><tr><td>2</td><td>ON</td></tr></tbody></table>
 </li>
 <li class="">
-<p><strong>SW6: Operating Mode</strong></p>
+<p><strong>Operating Mode</strong></p>
 <table><thead><tr><th>Bit</th><th>Description</th><th>State</th></tr></thead><tbody><tr><td>1</td><td>Accelerometer-only</td><td>OFF</td></tr><tr><td>2</td><td>GNSS Enable</td><td>ON</td></tr><tr><td>3</td><td>6-Channel Mode</td><td>ON</td></tr></tbody></table>
 </li>
 </ul>
@@ -151,18 +151,10 @@
 <li class=""><code>BOOT0 = 0</code>, <code>BOOT1 = 0</code></li>
 </ul>
 </li>
-<li class="">Press the <strong>power button</strong> again to restart the device.</li>
+<li class="">Restore the OPTIONS bits for acquisition (for the example above: OFF, ON, ON), then press the <strong>power button</strong> to restart.</li>
 </ol>
 <p>If <strong>GNSS mode</strong> is enabled:</p>
-<ul>
-<li class="">The device will wait until a valid GNSS fix is acquired.</li>
-<li class="">Acquisition starts only when:<!-- -->
-<ul>
-<li class="">Number of visible satellites &gt; 0</li>
-<li class="">Horizontal Dilution of Precision (<strong>HDOP</strong>) ≤ 1.0</li>
-</ul>
-</li>
-</ul>
+<p>The firmware waits for ten consistent time readings with at least one satellite, a valid position and <strong>HDOP ≤ 5.0</strong> before starting acquisition. A satellite count alone does not indicate that the clock is synchronized.</p>
 <p><img decoding="async" loading="lazy" alt="GNSS Initialization" src="/assets/images/gnss-initialization-edca43499ba99397923f93ccf8c5219e.webp" width="1280" height="721" class="img_aEFS"></p>
 <p>Once synchronization is successful, the device will enter <strong>data acquisition mode</strong>, and device status and connection information will be displayed on the OLED screen.</p>
 <p><img decoding="async" loading="lazy" alt="Data Acquisition Mode" src="/assets/images/data-acquisition-39423403aa17d55e766715bc3b1d146c.webp" width="1280" height="960" class="img_aEFS"></p>
