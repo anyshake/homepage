@@ -147,6 +147,7 @@ For general issues, please file them in the appropriate GitHub repository accord
 
 - If you discover a crash while using **AnyShake Explorer**, open an issue at [GitHub > explorer > Issues](https://github.com/anyshake/explorer/issues)
 - If you experience problems using the **AnyShake Nexus** plugin with SeisComP, open an issue at [GitHub > nexus > Issues](https://github.com/anyshake/nexus/issues)
+- If you find a problem in **AnyShake Prisma**, open an issue at [GitHub > prisma > Issues](https://github.com/anyshake/prisma/issues)
 
 For **serious issues** such as **security vulnerabilities**, please do **not** publish them publicly. Instead, email us directly at [anyshake@senseplex.net](mailto:anyshake@senseplex.net) to avoid potential exploitation or malicious attacks before a fix can be issued.
 
@@ -161,4 +162,6 @@ Absolutely! We welcome contributions across the board:
 - Hardware enhancements or adaptations
 - Documentation (translation, correction, expansion)
 
-Please email us at [anyshake@senseplex.net](mailto:anyshake@senseplex.net) to discuss your interest in contributing.
+To contribute code or documentation, open a pull request in the relevant [GitHub repository](https://github.com/anyshake). Contributions to AnyShake Observer and AnyShake Explorer require you to sign the [Contributor License Agreement](https://github.com/anyshake/legal/blob/master/CLA.md) once; a bot will guide you when you open your first pull request. See [License](/docs/docs-license#contributing) for details.
+
+For larger contributions or collaborations, please email us at [anyshake@senseplex.net](mailto:anyshake@senseplex.net).

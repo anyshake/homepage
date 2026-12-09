@@ -12,7 +12,7 @@ For AnyShake users, we strongly recommend the **AnyShake Nexus plugin** to integ
 
 ![AnyShake Nexus](img/plugin-overview/anyshake-nexus.webp)
 
-The AnyShake Nexus plugin is open source and available on [GitHub](https://github.com/anyshake/nexus). It has been tested with SeisComP **4.5.0 and later**.
+The AnyShake Nexus plugin is open source under the GNU AGPLv3, the same license as SeisComP, and available on [GitHub](https://github.com/anyshake/nexus). It has been tested with SeisComP **4.5.0 and later**.
 
 Nexus relies on the **TCP Forwarder Service** provided by AnyShake Observer. This service is enabled by default and automatically listens on the local host.
 

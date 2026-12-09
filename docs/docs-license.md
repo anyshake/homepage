@@ -56,7 +56,22 @@ For full details, see:
 
 ### Other Projects
 
-Some AnyShake projects, such as libraries and tools, are released under a single license, such as the MIT License, the GNU General Public License v3.0, or the GNU Affero General Public License v3.0. They are not dual-licensed. See the license files in each repository for the terms that apply.
+The following projects are released under a single open-source license. They are not dual-licensed.
+
+| Project | Description | License |
+| --- | --- | --- |
+| [AnyShake Nexus](https://github.com/anyshake/nexus) | SeisComP plugin | GNU AGPLv3 |
+| [AnyShake Prisma](https://github.com/anyshake/prisma) | Configuration tool for AnyShake Observer | MIT |
+| [AnyShake Plotter](https://github.com/anyshake/plotter) | Desktop waveform and spectrogram viewer | GNU GPLv3 |
+| [spectrogram-js](https://github.com/anyshake/spectrogram-js) | TypeScript spectrogram library | MIT |
+| [telekit](https://github.com/anyshake/telekit) | Peer-to-peer transport library for Go | MIT |
+| [forge](https://github.com/anyshake/forge) | SDK bindings for AnyShake Observer | MIT |
+| [icm-42688-breakout](https://github.com/anyshake/icm-42688-breakout) | ICM-42688 accelerometer and gyroscope breakout board | GNU AGPLv3 |
+| [scl3300-d01-evb](https://github.com/anyshake/scl3300-d01-evb) | SCL3300-D01 accelerometer evaluation board | GNU AGPLv3 |
+| [trimbit](https://github.com/anyshake/trimbit) | Former ADC calibration firmware (archived) | MIT |
+| [homepage](https://github.com/anyshake/homepage) | Source code of this website | MIT (code), CC BY 4.0 (documents) |
+
+The AnyShake logos in the [logotype repository](https://github.com/anyshake/logotype) are not open source. See [Trademarks](#trademarks).
 
 ### Contributing
 

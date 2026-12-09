@@ -6,6 +6,10 @@ slug: adc-calibration
 
 Current E-C111G/E-C121G firmware includes an ADS1262 offset calibration mode. It measures the zero-input offset on each geophone channel and saves the three corrections in EEPROM. No separate calibration firmware or programmer is needed. Early boards adjusted with an onboard trimpot do not require this procedure.
 
+:::info
+ADC calibration used to require flashing the standalone [trimbit](https://github.com/anyshake/trimbit) firmware. Its calibration function is now part of the main E-C111G/E-C121G firmware, so trimbit is deprecated and kept for reference only. Do not flash trimbit on current boards; use the procedure below instead.
+:::
+
 ![Early board with trimpot](img/adc-calibration/on-board-trimpot.webp)
 
 1. Power off, note your acquisition switch settings, and disconnect the geophones. Short the positive and negative input of **each channel** together with a shorting plug so the differential input is zero.
