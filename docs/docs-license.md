@@ -5,7 +5,7 @@ slug: docs-license
 ---
 
 > **Note:** The following disclaimer applies to general use of SensePlex products.  
-> Users operating under a valid open-source license (e.g., AGPLv3) or commercial license issued by SensePlex may be granted additional rights not otherwise covered below. Please refer to the licensing sections at the end of this page for full details.
+> Users operating under a valid open-source license (e.g., AGPLv3) or commercial license issued by SensePlex may be granted additional rights not otherwise covered below. Nothing in this disclaimer limits the rights granted by those licenses. Please refer to the licensing sections at the end of this page for full details.
 
 ## **IMPORTANT NOTICE AND DISCLAIMER**
 
@@ -13,7 +13,7 @@ slug: docs-license
 
 2. SensePlex has made reasonable efforts to ensure the accuracy of the information provided herein, but does not warrant it to be free of error or omission. SensePlex assumes no liability for damages resulting from inaccuracies or incompleteness in this documentation.
 
-3. SensePlex does not assume any responsibility for infringement of third-party patents, copyrights, trademarks, or other intellectual property rights resulting from the use of SensePlex products, documentation, or reference designs. No license, express or implied, is granted by SensePlex under any intellectual property rights.
+3. SensePlex does not assume any responsibility for infringement of third-party patents, copyrights, trademarks, or other intellectual property rights resulting from the use of SensePlex products, documentation, or reference designs. Except for the licenses described on this page and in the license files of each project's source code repository, no license, express or implied, is granted by SensePlex under any intellectual property rights.
 
 4. You may not alter, reverse engineer, reproduce, or distribute any SensePlex product in whole or in part **except as explicitly permitted under applicable open-source or commercial licenses (e.g., AGPLv3)**. Unauthorized modification, duplication, or misuse of SensePlex products is strictly prohibited.
 
@@ -31,17 +31,21 @@ slug: docs-license
 
 ## Documents and Images
 
-All product documents, tutorials, and associated images are licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/), unless otherwise noted.
+All product documents, tutorials, and associated images are licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), unless otherwise noted. The source code of this website is licensed under the MIT License.
 
-## Software and Firmware
+## Software, Firmware, and Hardware Designs
 
-Software, firmware, and code examples are **dual-licensed** under the following terms:
+Each AnyShake project is licensed under the terms stated in the license files of its source code repository on [GitHub](https://github.com/anyshake). Those files are authoritative. If they differ from this page, the license files apply.
+
+### Dual-Licensed Projects
+
+AnyShake Observer, and the firmware and hardware designs of AnyShake Explorer, are **dual-licensed** under the following terms:
 
 - **Open-Source License (AGPLv3):**  
-  You may use, modify, and redistribute the software under the terms of the GNU Affero General Public License v3.0, provided you share your source code under the same license.
+  You may use, modify, and redistribute these projects, including for commercial purposes, under the terms of the GNU Affero General Public License v3.0. If you distribute a work based on a project, or let users interact with a modified version over a network, you must make its source code available under the same license.
 
 - **Commercial License:**  
-  If you wish to use AnyShake in proprietary, closed-source, or commercial applications, please contact us to obtain a commercial license.
+  If you want to use these projects in a closed-source or proprietary product without the AGPLv3 obligations, please contact us to obtain a commercial license. The commercial license is an alternative to the AGPLv3, not an additional requirement.
 
 Contact: [anyshake@senseplex.net](mailto:anyshake@senseplex.net)
 
@@ -49,6 +53,18 @@ For full details, see:
 
 - [LICENSE](/LICENSE.txt)
 - [COMMERCIAL_LICENSE.txt](/COMMERCIAL_LICENSE.txt)
+
+### Other Projects
+
+Some AnyShake projects, such as libraries and tools, are released under a single license, such as the MIT License, the GNU General Public License v3.0, or the GNU Affero General Public License v3.0. They are not dual-licensed. See the license files in each repository for the terms that apply.
+
+### Contributing
+
+Contributions to the dual-licensed projects require the [AnyShake Contributor License Agreement](https://github.com/anyshake/legal/blob/master/CLA.md) (CLA). You keep the copyright in your contributions, and you only need to sign once. A bot asks you to sign when you open your first pull request. See the `CONTRIBUTING.md` file in each repository for details.
+
+## Trademarks
+
+AnyShake and the AnyShake logo are trademarks of SensePlex Limited. The AnyShake logo is registered with the United States Patent and Trademark Office (U.S. Reg. No. 8,528,858). The licenses on this page do not grant any rights to use these trademarks. See the [logotype repository](https://github.com/anyshake/logotype) for permitted uses.
 
 ## Third-Party Content
 

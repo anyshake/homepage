@@ -32,9 +32,11 @@ While we acknowledge the success of Raspberry Shake in popularizing personal sei
 
 ## Is AnyShake Project suitable for commercial use?
 
-Yes, but please contact us before using the device in a commercial setting. AnyShake Project is designed with flexibility in mind, but **commercial applications** (e.g., in industrial monitoring, engineering consultancy, or product integration) may require:
+Yes. The AGPLv3 permits commercial use, so you do not need our permission to use AnyShake in a commercial setting. If you distribute a product based on AnyShake, or let users interact with a modified version over a network, you must make its source code available under the AGPLv3. If you want to use AnyShake in a closed-source or proprietary product without these obligations, you can obtain a commercial license instead. See [License](/docs/docs-license) for details.
 
-- Licensing clarification
+We can also help **commercial applications** (e.g., in industrial monitoring, engineering consultancy, or product integration) with:
+
+- Commercial licensing
 - Customization or hardware adaptation
 - Volume procurement and support agreements
 - Regulatory compliance advice
