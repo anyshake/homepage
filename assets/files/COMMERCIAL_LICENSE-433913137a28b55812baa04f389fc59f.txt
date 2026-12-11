@@ -1,0 +1,55 @@
+SensePlex Commercial License Agreement
+======================================
+
+This file describes the commercial licensing terms for the AnyShake Project,
+developed and maintained by SensePlex Limited.
+
+Overview
+--------
+
+The AnyShake project (including all related software, firmware, hardware designs, and documentation) is made available under a **dual-license model**.
+
+- You may use AnyShake under the terms of the GNU Affero General Public License v3.0 (AGPLv3), including for commercial purposes, as long as you comply with the AGPLv3.
+- If you cannot or do not wish to comply with the AGPLv3, you may obtain a commercial license from SensePlex Limited instead.
+
+The commercial license is an alternative to the AGPLv3, not an additional requirement. Nothing in this file restricts the rights the AGPLv3 grants you.
+
+What the AGPLv3 Already Allows
+------------------------------
+
+Under the AGPLv3 you may, without a commercial license:
+
+- Use AnyShake in a business, research institution, or other commercial setting.
+- Sell devices or services that include AnyShake, provided that you give recipients the Corresponding Source under the AGPLv3.
+- Run a modified version of AnyShake as a network service, including a paid one, provided that you offer its users the Corresponding Source of your modified version under the AGPLv3.
+
+When You Need a Commercial License
+----------------------------------
+
+You need a commercial license if you want to do something the AGPLv3 does not permit, for example:
+
+- Distribute AnyShake, or a work based on it, without providing its source code under the AGPLv3.
+- Combine AnyShake with proprietary code into a single work that you distribute or offer to users over a network, without releasing the combined work under the AGPLv3.
+- Run a modified version of AnyShake as a network service without offering its users the source code of your modifications.
+
+Benefits of a Commercial License
+--------------------------------
+
+- Legal right to use AnyShake in proprietary applications.
+- No copyleft obligations (i.e., you don’t have to release your source code).
+- Optional access to premium technical support or feature customization.
+- Flexible terms for OEMs, academic labs, startups, and integrators.
+
+Contact
+-------
+
+To obtain a commercial license or discuss your use case, please contact:
+
+Email: anyshake@senseplex.net
+
+We offer custom licensing options for enterprise, research, and product integration.
+
+Disclaimer
+----------
+
+This license file is a summary. Final commercial license terms will be provided as part of a signed agreement tailored to your needs.
